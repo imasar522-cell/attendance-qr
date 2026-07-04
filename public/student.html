@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student attendance — register, login, and scan QR to check in">
+  <title>Student — QR Attendance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <div class="app-container">
+    <a href="index.html" class="back-link" id="back-link">← Back to Home</a>
+    <header class="app-header">
+      <div class="logo">📱</div>
+      <h1>Student Check-In</h1>
+      <p>Register, login, and scan the QR code to mark your attendance</p>
+    </header>
+
+    <div id="alert-area"></div>
+
+    <!-- ========== VIEW 1: REGISTER ========== -->
+    <div id="view-register" class="view">
+      <div class="card">
+        <h2 class="card-title">📝 Create Your Account</h2>
+        <form id="form-register">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="form-input" placeholder="e.g. Ahmed Ali" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-id">Student ID</label>
+            <input type="text" id="reg-id" class="form-input" placeholder="e.g. CS2024001" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-register">
+            ✅ Register
+          </button>
+        </form>
+        <hr class="divider">
+        <p class="text-center text-sm text-muted">
+          Already registered? <span class="link" id="link-to-login">Log in here</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== VIEW 2: LOGIN ========== -->
+    <div id="view-login" class="view">
+      <div class="card">
+        <h2 class="card-title">🔐 Login</h2>
+        <form id="form-login">
+          <div class="form-group">
+            <label for="login-id">Student ID</label>
+            <input type="text" id="login-id" class="form-input" placeholder="e.g. CS2024001" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-login">
+            🔓 Log In
+          </button>
+        </form>
+        <hr class="divider">
+        <p class="text-center text-sm text-muted">
+          Don't have an account? <span class="link" id="link-to-register">Register here</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== VIEW 3: QR SCANNER ========== -->
+    <div id="view-scanner" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:2px;">📸 Scan QR Code</h2>
+            <p class="text-sm text-muted">Point your camera at the QR code on the screen</p>
+          </div>
+          <div id="logged-in-as" class="text-sm text-muted"></div>
+        </div>
+        <div id="reader"></div>
+        <p class="text-center text-sm text-muted mt-16">Make sure to allow camera access when prompted.</p>
+      </div>
+      <div class="text-center mt-24">
+        <button class="btn btn-secondary" id="btn-logout-scanner">🚪 Log Out</button>
+      </div>
+    </div>
+
+    <!-- ========== VIEW 4: CHECKED IN (LOCKED) ========== -->
+    <div id="view-checkedin" class="view">
+      <div class="card">
+        <div class="checkin-screen">
+          <div class="checkin-icon" id="checkin-icon">✅</div>
+          <h2 class="checkin-title" id="checkin-title">You're Checked In!</h2>
+          <p class="checkin-class" id="checkin-class"></p>
+          <div class="checkin-details">
+            <div class="checkin-detail">👤 <span id="checkin-name"></span></div>
+            <div class="checkin-detail">🆔 <span id="checkin-student-id"></span></div>
+            <div class="checkin-detail">🕐 <span id="checkin-time"></span></div>
+          </div>
+          <div id="lock-notice" class="lock-notice">
+            🔒 You cannot log out until the session ends
+          </div>
+          <div id="unlock-notice" class="unlock-notice" style="display:none;">
+            🎉 Session is over! You can log out now.
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-24">
+        <button class="btn btn-secondary" id="btn-logout-checkedin" disabled>🚪 Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/student.js"></script>
+</body>
+</html>

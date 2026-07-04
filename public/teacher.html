@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teacher dashboard — create attendance sessions, display rotating QR codes, and view attendance records">
+  <title>Teacher Dashboard — QR Attendance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-container wide">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <header class="app-header">
+      <div class="logo">🎓</div>
+      <h1>Teacher Dashboard</h1>
+      <p>Create sessions and monitor attendance in real-time</p>
+    </header>
+
+    <div id="alert-area"></div>
+
+    <!-- CREATE SESSION -->
+    <div id="section-create" class="card mb-24">
+      <h2 class="card-title">📝 Create New Session</h2>
+      <form id="form-create-session">
+        <div class="form-group">
+          <label for="class-name">Class Name</label>
+          <input type="text" id="class-name" class="form-input" placeholder="e.g. Data Structures — Section A" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-create">
+          🚀 Start Session
+        </button>
+      </form>
+    </div>
+
+    <!-- ACTIVE SESSION -->
+    <div id="section-active" class="card mb-24" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:4px;" id="active-class-name"></h2>
+          <span class="badge badge-active">● Live</span>
+        </div>
+        <button class="btn btn-danger" id="btn-end-session">⏹ End Session</button>
+      </div>
+
+      <hr class="divider">
+
+      <!-- QR Code -->
+      <div class="qr-container">
+        <div class="qr-wrapper" id="qr-display"></div>
+        <div class="qr-timer">
+          <span>Refreshing</span>
+          <div class="timer-bar"><div class="timer-bar-fill" id="timer-fill"></div></div>
+          <span id="timer-text">5s</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Attendance -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span class="text-muted text-sm">Students checked in</span>
+          <div class="attendance-count" id="attendance-count">0</div>
+        </div>
+        <button class="btn btn-secondary" id="btn-export">📥 Export CSV</button>
+      </div>
+
+      <div class="attendance-table-wrap mt-16">
+        <table class="attendance-table" id="attendance-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Checked In</th>
+            </tr>
+          </thead>
+          <tbody id="attendance-body"></tbody>
+        </table>
+      </div>
+      <div id="attendance-empty" class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>No students have checked in yet.<br>Display this QR code on the projector.</p>
+      </div>
+    </div>
+
+    <!-- SESSION HISTORY -->
+    <div class="card">
+      <h2 class="card-title">📚 Session History</h2>
+      <div id="session-history" class="session-list">
+        <div class="empty-state">
+          <div class="empty-icon">📁</div>
+          <p>No past sessions yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/teacher.js"></script>
+</body>
+</html>
